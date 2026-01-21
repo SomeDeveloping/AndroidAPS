@@ -55,8 +55,8 @@ class ObjectivesPlugin @Inject constructor(
     fun reset() {
         val now = System.currentTimeMillis()
         objectives.forEach {
-            objective.startedOn = now
-            objective.accomplishedOn = now
+            it.startedOn = now
+            it.accomplishedOn = now
         }
         preferences.put(BooleanNonKey.ObjectivesBgIsAvailableInNs, false)
         preferences.put(BooleanNonKey.ObjectivesPumpStatusIsAvailableInNS, false)
