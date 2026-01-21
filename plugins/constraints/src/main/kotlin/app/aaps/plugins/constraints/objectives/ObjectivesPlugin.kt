@@ -44,11 +44,19 @@ class ObjectivesPlugin @Inject constructor(
     ownPreferences = listOf(ObjectivesBooleanComposedKey::class.java, ObjectivesLongComposedKey::class.java),
     aapsLogger, rh, preferences
 ), PluginConstraints, Objectives {
-
+    
+    init {
+        val now = System.currentTimeMillis()
+        objectives.forEach {
+            it.startedOn = now
+            it.accomplishedOn = now
+        }
+}
     fun reset() {
-        for (objective in objectives) {
-            objective.startedOn = 0
-            objective.accomplishedOn = 0
+        val now = System.currentTimeMillis()
+        objectives.forEach {
+            objective.startedOn = now
+            objective.accomplishedOn = now
         }
         preferences.put(BooleanNonKey.ObjectivesBgIsAvailableInNs, false)
         preferences.put(BooleanNonKey.ObjectivesPumpStatusIsAvailableInNS, false)
